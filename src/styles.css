@@ -70,9 +70,11 @@ h1 + .script, h2 + .script { margin-top: -0.3em; }
 .shell { position: relative; }
 .site-header { position: relative; z-index: 5; }
 .site-header .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding-block: 1.1rem; }
-.site-header .btn { justify-self: end; }
+/* Same lettering as the menu, in a thin see-through box */
+.site-header .btn { justify-self: end; font-size: 0.9rem; font-weight: 500; letter-spacing: 0; min-height: 2.3rem; padding: 0.2rem 0.9rem; position: relative; background: transparent; color: inherit; border-color: currentColor; }
+.site-header .btn::after { content: ""; position: absolute; inset: -6px; } /* keeps the touch area at 44px or more */
+.site-header .btn:hover { background: var(--green); color: var(--ivory); border-color: var(--green); }
 .overlay .site-header { position: absolute; inset: 0 0 auto; color: var(--ivory); }
-.overlay .site-header .btn { background: var(--ivory); color: var(--ink); }
 .wordmark { font: 500 clamp(1.25rem, 2.4vw, 1.9rem)/1 var(--caps); letter-spacing: 0.16em; margin-right: -0.16em; text-transform: uppercase; text-decoration: none; }
 .nav-links { display: flex; gap: clamp(1rem, 2vw, 2rem); font: 500 0.9rem/1.5 var(--caps); text-transform: uppercase; }
 .nav-links a { text-decoration: none; padding: 0.6rem 0; white-space: nowrap; }
@@ -82,9 +84,10 @@ h1 + .script, h2 + .script { margin-top: -0.3em; }
 /* Buttons: square, like the label */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.3em; min-height: 3.25rem; padding: 0.75rem 1.75rem; font: 500 0.95rem/1.2 var(--caps); letter-spacing: 0.04em; text-transform: uppercase; text-align: center; text-decoration: none; background: var(--green); color: var(--ivory); border: 1px solid transparent; transition: background-color 0.15s; }
 .btn:hover { background: var(--green-soft); }
-.btn-small { min-height: 2.75rem; padding: 0.4rem 1.2rem; font-size: 0.85rem; white-space: nowrap; }
+.btn-small { min-height: 2.75rem; white-space: nowrap; }
 .btn-light { background: var(--ivory); color: var(--ink); }
-.btn-light:hover, .overlay .site-header .btn:hover { background: var(--greige); }
+.btn-light:hover { background: var(--greige); }
+.overlay .site-header .btn:hover { background: var(--ivory); color: var(--ink); border-color: var(--ivory); }
 .btn-line { background: transparent; border-color: currentColor; }
 .statement .btn-line { color: var(--ink); }
 .btn-line:hover { background: rgb(247 242 231 / 0.15); }
@@ -233,7 +236,7 @@ h1 + .script, h2 + .script { margin-top: -0.3em; }
 @media (max-width: 1000px) {
   .nav-links { display: none; }
   .nav-menu { display: block; }
-  .nav-menu summary { cursor: pointer; list-style: none; padding: 0.6rem 0; font-weight: 600; width: max-content; }
+  .nav-menu summary { cursor: pointer; list-style: none; padding: 0.6rem 0; font: 500 0.9rem/1.5 var(--caps); text-transform: uppercase; width: max-content; }
   .nav-menu summary::-webkit-details-marker { display: none; }
   .nav-menu nav { position: absolute; inset: 100% 0 auto; display: grid; background: var(--ivory); color: var(--ink); padding: 0.5rem var(--gutter) 1rem; border-bottom: 1px solid var(--rule); }
   .nav-menu nav a { padding: 0.8rem 0; text-decoration: none; font-size: 1.1rem; }
