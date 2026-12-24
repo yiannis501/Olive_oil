@@ -1,14 +1,17 @@
 /* Diapontia, version 4. See DESIGN.md. */
 :root {
-  --ivory: #f7f2e7;
-  --greige: #e6ddcb;
+  --ivory: #fdfbf5;
+  --greige: #e6decf;
   --green: #1e2b1b;
   --green-soft: #2d3f29;
   --ink: #16140f;
   --muted: #635d50;
-  --rule: #d3c9b4;
+  --rule: #d8d0bf;
   --mark: #f3e3a6;
   --focus: #2f6fb5;
+
+  /* A lit wall and a pale shelf, behind every product picture */
+  --studio: radial-gradient(120% 90% at 30% 25%, #f1ece2, transparent 70%), linear-gradient(#e3dbcd 0 80%, #d5ccbc 82%, #efeae0 88%, #f4f0e8);
 
   --caps: 'Cinzel', 'Times New Roman', serif;
   --script: 'Cormorant Garamond', Georgia, serif;
@@ -30,10 +33,11 @@ a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1p
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
-/* Type: capitals from the label for headings, its italic for one line under them */
-h1, h2 { font-family: var(--caps); font-weight: 500; text-transform: uppercase; line-height: 1.12; letter-spacing: 0.01em; margin: 0 0 0.6em; text-wrap: balance; }
-h1 { font-size: clamp(2rem, 4.6vw, 4rem); }
-h2 { font-size: clamp(1.6rem, 3.1vw, 2.7rem); }
+/* Type: the label's serif for headings, its italic for one line under them.
+   Its capitals are for the wordmark, the opening line and the buttons. */
+h1, h2 { font-family: var(--script); font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; margin: 0 0 0.55em; text-wrap: balance; }
+h1 { font-size: clamp(2.7rem, 5vw, 4.4rem); }
+h2 { font-size: clamp(2.2rem, 3.9vw, 3.5rem); }
 h3 { font: 600 1.1rem/1.3 var(--text); margin: 0 0 0.3em; }
 p { margin: 0 0 1.1em; }
 .script { font: italic 500 clamp(1.4rem, 2vw, 1.75rem)/1.25 var(--script); }
@@ -70,19 +74,21 @@ h1 + .script, h2 + .script { margin-top: -0.3em; }
 .overlay .site-header { position: absolute; inset: 0 0 auto; color: var(--ivory); }
 .overlay .site-header .btn { background: var(--ivory); color: var(--ink); }
 .wordmark { font: 500 clamp(1.25rem, 2.4vw, 1.9rem)/1 var(--caps); letter-spacing: 0.16em; margin-right: -0.16em; text-transform: uppercase; text-decoration: none; }
-.nav-links { display: flex; gap: clamp(1rem, 2vw, 2rem); font-size: 0.95rem; }
+.nav-links { display: flex; gap: clamp(1rem, 2vw, 2rem); font: 500 0.9rem/1.5 var(--caps); text-transform: uppercase; }
 .nav-links a { text-decoration: none; padding: 0.6rem 0; white-space: nowrap; }
 .nav-links a:hover, .nav-links [aria-current] { text-decoration: underline; }
 .nav-menu { display: none; }
 
 /* Buttons: square, like the label */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.3em; min-height: 3.25rem; padding: 0.75rem 1.75rem; font: 600 1rem/1.2 var(--text); text-align: center; text-decoration: none; background: var(--green); color: var(--ivory); border: 1px solid transparent; transition: background-color 0.15s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.3em; min-height: 3.25rem; padding: 0.75rem 1.75rem; font: 500 0.95rem/1.2 var(--caps); letter-spacing: 0.04em; text-transform: uppercase; text-align: center; text-decoration: none; background: var(--green); color: var(--ivory); border: 1px solid transparent; transition: background-color 0.15s; }
 .btn:hover { background: var(--green-soft); }
-.btn-small { min-height: 2.75rem; padding: 0.4rem 1.2rem; font-size: 0.95rem; white-space: nowrap; }
+.btn-small { min-height: 2.75rem; padding: 0.4rem 1.2rem; font-size: 0.85rem; white-space: nowrap; }
 .btn-light { background: var(--ivory); color: var(--ink); }
 .btn-light:hover, .overlay .site-header .btn:hover { background: var(--greige); }
 .btn-line { background: transparent; border-color: currentColor; }
+.statement .btn-line { color: var(--ink); }
 .btn-line:hover { background: rgb(247 242 231 / 0.15); }
+.statement .btn-line:hover { background: var(--greige); }
 .btn-wide { width: 100%; }
 .text-link { font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -98,14 +104,14 @@ h1 + .script, h2 + .script { margin-top: -0.3em; }
 .hero .photo { position: absolute; inset: 0; height: 100%; z-index: -2; }
 .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(22 20 15 / 0.45), transparent 26%), linear-gradient(to top, rgb(22 20 15 / 0.78), rgb(22 20 15 / 0.1) 62%); }
 .hero-copy { width: 100%; padding-block: 8rem clamp(2.5rem, 5vw, 4.5rem); }
-.hero h1 { margin-bottom: 0.4em; }
+.hero h1 { font: 500 clamp(1.9rem, 4.3vw, 3.7rem)/1.18 var(--caps); text-transform: uppercase; letter-spacing: 0.01em; margin-bottom: 0.4em; }
 .hero h1 span { display: block; }
 .hero p { max-width: 46ch; font-size: 1.15rem; }
 
 /* The bottle, half and half */
-.feature { display: grid; grid-template-columns: 1fr 1fr; background: var(--greige); }
-.feature-pic { display: grid; place-items: center; padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter); background: #cfc3aa; }
-.feature-pic img { width: auto; height: clamp(420px, 52vw, 700px); filter: drop-shadow(18px 14px 16px rgb(40 34 20 / 0.28)); }
+.feature { display: grid; grid-template-columns: 1fr 1fr; padding: var(--gutter); padding-bottom: 0; }
+.feature-pic { display: grid; place-items: center; padding: clamp(2rem, 4vw, 3.5rem) var(--gutter); background: var(--studio); }
+.feature-pic img { width: auto; height: clamp(420px, 52vw, 700px); filter: drop-shadow(14px 5px 12px rgb(40 34 20 / 0.3)); }
 .feature-copy { align-self: center; padding: var(--gap) clamp(1.25rem, 6vw, 6rem); max-width: 42rem; }
 .feature-copy .btn { margin-bottom: 1rem; }
 .price { font: 500 2rem/1 var(--caps); margin: 1.6rem 0; }
@@ -117,19 +123,18 @@ h1 + .script, h2 + .script { margin-top: -0.3em; }
 .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2rem, 3vw, 3rem) clamp(1rem, 1.6vw, 1.5rem); }
 .cards-3 { grid-template-columns: repeat(3, 1fr); }
 .card a { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
-.card-pic { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; padding: 9% 12%; margin-bottom: 1rem; background: var(--greige); transition: background-color 0.2s; }
-.card a:hover .card-pic { background: #dcd1ba; }
-.card-pic img { position: absolute; inset: 9% 12%; width: 76%; height: 82%; object-fit: contain; filter: drop-shadow(10px 8px 10px rgb(40 34 20 / 0.22)); }
+.card-pic { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; padding: 9% 12%; margin-bottom: 1.1rem; background: var(--studio); }
+.card-pic img { position: absolute; inset: 9% 12%; width: 76%; height: 82%; object-fit: contain; filter: drop-shadow(9px 3px 8px rgb(40 34 20 / 0.28)); }
 .tag { position: absolute; z-index: 1; top: 0; left: 0; padding: 0.4rem 0.75rem; font-size: 0.85rem; background: var(--green); color: var(--ivory); }
 .card-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.card-name { font: 500 1.2rem/1.3 var(--caps); text-transform: uppercase; }
+.card-name { font: 500 1.75rem/1.2 var(--script); }
 .card-price { font-weight: 600; }
 .card-text { margin: 0.35rem 0 0.75rem; }
 .card-go { margin-top: auto; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .card a:hover .card-go { text-decoration-thickness: 2px; }
 
 /* Photo and words, edge to edge */
-.duo { display: grid; grid-template-columns: 1fr 1fr; background: var(--greige); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; }
 .duo > .photo { height: 100%; max-height: 780px; }
 .duo-copy { align-self: center; padding: var(--space) clamp(1.25rem, 6vw, 6rem); max-width: 42rem; }
 .duo-copy .btn { margin-top: 0.75rem; }
@@ -151,14 +156,20 @@ h1 + .script, h2 + .script { margin-top: -0.3em; }
 .club { background: var(--green); color: var(--ivory); }
 .club-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; max-width: none; padding-right: 0; }
 .club-grid > div { max-width: 36rem; padding: 3rem var(--gutter) 3rem 0; }
-.club-grid img { width: 100%; height: clamp(420px, 46vw, 680px); padding: clamp(2rem, 4vw, 4rem); object-fit: contain; background: var(--greige); }
+.club-grid img { width: 100%; height: clamp(420px, 46vw, 680px); padding: clamp(2rem, 4vw, 4rem); object-fit: contain; background: var(--studio); }
 .club .btn { margin-top: 0.75rem; }
 .steps { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 1.6vw, 1.5rem); }
-.step-pic { display: grid; place-items: center; height: 300px; background: var(--greige); margin-bottom: 1rem; }
-.step-pic img { height: 240px; width: auto; }
-.step-words { font: 500 1.9rem/1.4 var(--caps); text-transform: uppercase; text-align: center; }
+.step-pic { display: grid; place-items: center; height: 300px; background: var(--studio); margin-bottom: 1rem; }
+.step-pic img { height: 240px; width: auto; filter: drop-shadow(7px 3px 7px rgb(40 34 20 / 0.28)); }
+.step-words { font: italic 500 2.1rem/1.3 var(--script); text-align: center; background: var(--greige); }
+
+/* One plain statement, on its own */
+.statement { text-align: center; padding-block: var(--space) calc(var(--space) * 0.6); }
+.statement p { font: 500 clamp(1.8rem, 3.2vw, 2.9rem)/1.2 var(--script); max-width: 27em; margin: 0 auto 1.75rem; text-wrap: balance; }
+.statement .actions { justify-content: center; }
 
 /* Four things to count on */
+.values-band { background: var(--greige); }
 .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding-block: clamp(3rem, 5vw, 4.5rem); text-align: center; }
 .values svg { width: 52px; margin: 0 auto 1rem; fill: none; stroke: var(--green); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
 .values p { margin: 0; color: var(--muted); }
@@ -176,10 +187,10 @@ h1 + .script, h2 + .script { margin-top: -0.3em; }
 /* The bottle's own page */
 .product { display: grid; grid-template-columns: 7fr 5fr; gap: var(--gap); align-items: start; padding-right: var(--gutter); max-width: 1600px; margin-inline: auto; }
 .product-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.product-main { grid-column: 1 / -1; display: grid; place-items: center; background: #cfc3aa; padding: 3rem; }
-.product-main img { height: clamp(420px, 50vw, 680px); width: auto; filter: drop-shadow(18px 14px 16px rgb(40 34 20 / 0.28)); }
+.product-main { grid-column: 1 / -1; display: grid; place-items: center; background: var(--studio); padding: 3rem; }
+.product-main img { height: clamp(420px, 50vw, 680px); width: auto; filter: drop-shadow(14px 5px 12px rgb(40 34 20 / 0.3)); }
 .product-buy { padding-block: clamp(1.5rem, 3vw, 3rem) 0; max-width: 34rem; }
-.product-buy h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); }
+.product-buy h1 { font-size: clamp(2.6rem, 4.4vw, 3.8rem); }
 .options { border: 0; margin: 1.75rem 0 1rem; padding: 0; display: grid; gap: 0.6rem; }
 .options legend { font-weight: 600; padding: 0; margin-bottom: 0.6rem; }
 .options label { display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 1rem; border: 1px solid var(--rule); cursor: pointer; }
@@ -201,7 +212,7 @@ h1 + .script, h2 + .script { margin-top: -0.3em; }
 
 /* Text pages */
 .page { max-width: 46rem; margin: 0 auto; padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) var(--space); }
-.page h1 { font-size: clamp(1.9rem, 4vw, 3rem); }
+.page h1 { font-size: clamp(2.5rem, 4.6vw, 3.6rem); }
 .page h2 { font: 600 1.3rem/1.3 var(--text); text-transform: none; letter-spacing: 0; margin: 1.8em 0 0.4em; }
 .page table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; }
 .page th, .page td { text-align: left; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
@@ -233,11 +244,12 @@ h1 + .script, h2 + .script { margin-top: -0.3em; }
   .cards-3 { grid-template-columns: 1fr 1fr; }
   .cards-row { grid-template-columns: repeat(3, 68vw); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
   .cards-row > li { scroll-snap-align: start; }
-  .cards:not(.cards-row) .card-name { font-size: 1rem; }
+  .card-name { font-size: 1.45rem; }
   .card-pic { aspect-ratio: 3 / 4; }
   .hide-sm { display: none; }
   .hero { min-height: 86svh; }
   .family { padding-top: 58vw; min-height: 0; }
+  .feature { padding: 0; }
   .duo-copy, .feature-copy { padding-block: 2.5rem 3rem; }
   .values { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: minmax(0, 1fr); }

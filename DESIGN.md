@@ -4,7 +4,9 @@ Direction from Yiannis, 24 December 2026: use the design feel of Ionian Gold (io
 
 ## What comes from Ionian Gold, and what does not
 
-Taken: the way the shop is built. A moving line at the top, a full-screen opening on the place, one feature on the bottle, product cards, how the oil is made, the refill club, the family, four promises, then questions.
+Checked against the live site on 24 December 2026.
+
+Taken: the way the shop is built. A near-white page with a lot of air, quiet serif headings, capitals only on the opening line, navigation and buttons, and products on a lit shelf. A moving line at the top, a full-screen opening on the place, one feature on the bottle, product cards, how the oil is made, the refill club, the family, four promises, then questions.
 
 Not taken: their words, pictures, names, colours or claims. Everything that carries the brand comes from the Diapontia label.
 
@@ -20,8 +22,9 @@ Not taken: their words, pictures, names, colours or claims. Everything that carr
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `--ivory` | `#F7F2E7` | page, and text on green |
-| `--greige` | `#E6DDCB` | product and text panels |
+| `--ivory` | `#FDFBF5` | page, and text on green |
+| `--greige` | `#E6DECF` | the promises band |
+| `--studio` | gradient | the lit wall and shelf behind every product |
 | `--green` | `#1E2B1B` | bottle green: buttons, top line, club, footer |
 | `--ink` | `#16140F` | text |
 | `--muted` | `#635D50` | secondary text |
@@ -32,7 +35,8 @@ The sea in the photos is the only bright colour.
 
 | Role | Face |
 | --- | --- |
-| Wordmark, headings, prices | Cinzel 500, capitals |
+| Wordmark, opening line, navigation, buttons, prices | Cinzel 500, capitals |
+| Headings and product names | Cormorant Garamond 500 |
 | One line under a heading | Cormorant Garamond 500 italic |
 | Text, buttons, forms | Hanken Grotesk 400 and 600 |
 

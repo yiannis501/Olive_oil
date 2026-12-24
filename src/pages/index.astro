@@ -39,6 +39,14 @@ import club from '../products/club.webp';
     </div>
   </section>
 
+  <section class="wrap statement">
+    <p>From trees that have stood in Corfu for hundreds of years: extra virgin olive oil, made in small batches and tested before a bottle is filled.</p>
+    <div class="actions">
+      <a class="btn" href="/shop/">Shop the oil</a>
+      <a class="btn btn-line" href="/story/">Read our story</a>
+    </div>
+  </section>
+
   {showComingNext && (
     <section class="wrap section" aria-labelledby="range-title">
       <div class="section-head">
@@ -92,12 +100,12 @@ import club from '../products/club.webp';
     </section>
   )}
 
-  <section class="wrap values" aria-label="What you can count on">
+  <section class="values-band" aria-label="What you can count on"><div class="wrap values">
     <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V26M24 32c-6 0-9-3-9-8M24 28c6 0 8-3 8-7" /><path d="M24 26c-9 0-15-4-15-10S15 5 24 5s15 5 15 11-6 10-15 10Z" /></svg><h3>One family’s trees</h3><p>From our own grove in Corfu.</p></div>
     <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 5h12M20 5v14L9 38c-1.5 3 0 5 3 5h24c3 0 4.5-2 3-5L28 19V5M14 30h20" /></svg><h3>Tested every batch</h3><p>By an independent laboratory.</p></div>
     <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 15 24 6l18 9v19L24 43 6 34ZM6 15l18 9 18-9M24 24v19" /></svg><h3>Packed by hand</h3><p>In a shipper made for glass.</p></div>
     <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12h25v23H4ZM29 20h8l7 8v7H29" /><circle cx="13" cy="36" r="4" /><circle cx="36" cy="36" r="4" /></svg><h3>Tracked to your door</h3><p>Royal Mail Tracked 48, UK only.</p></div>
-  </section>
+  </div></section>
 
   <Faq />
 </Base>
