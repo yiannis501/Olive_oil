@@ -18,11 +18,10 @@ All the text and links you need to change are in `src/config.ts`. The look is de
    - Shipping rate: the 1-bottle rate.
    - Require a phone number (Royal Mail uses it for delivery updates).
    - Custom field: text, optional, label **Gift message (we will handwrite it)**.
-   - Limit the number of payments: set it to the number of Christmas bottles you hold (for example 30), so you cannot oversell.
+   - Limit the number of payments: set it to the number of bottles you hold, so you cannot oversell.
    - After payment: redirect to `https://YOUR-DOMAIN/thank-you/`.
-   - Custom text near the button: "Christmas orders are dispatched 15 to 17 December."
 6. Create **Payment Link 2** the same way, with quantity **2** and the 2-bottle shipping rate.
-7. Paste both `https://buy.stripe.com/...` links into `src/config.ts` (`buy.one.url` and `buy.two.url`).
+7. Paste both `https://buy.stripe.com/...` links into `src/config.ts` (`buy.one.url` and `buy.two.url`). Until then, the order buttons open the "Orders open soon" page.
 8. Before launch, run a test purchase with a real card and refund it.
 
 ## 2. Hosting (about 10 minutes)
@@ -51,8 +50,10 @@ At 100 bottles this takes about 10 minutes a batch. Automating it (for example w
 - [ ] Email address and Instagram handle
 - [ ] Both Stripe links, tested
 - [ ] All photos added (see PHOTOS.md) and no dashed "Photo needed" boxes left
-- [ ] No yellow highlighted gaps left in `src/pages/index.astro`
-- [ ] Bottle picture `public/brand/bottle.webp` updated to the final label
+- [ ] No yellow highlighted gaps left (search `src/pages` for `<Fill>`)
+- [ ] Product pictures in `src/products/` updated to the final, legally checked label
+- [ ] Decide whether to show the planned products and the Grove Club (`showComingNext` in `src/config.ts`)
+- [ ] When the batch sells out, set `product.soldOut` to `true` in `src/config.ts`
 - [ ] Terms, returns and privacy checked
 - [ ] Postage prices checked against your Click & Drop prices for a packed bottle
 

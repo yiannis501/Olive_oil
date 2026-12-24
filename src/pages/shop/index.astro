@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Faq from '../../components/Faq.astro';
+import { range } from '../../products';
+import { showComingNext, postage } from '../../config';
+---
+
+<Base title="Shop" description="Diapontia extra virgin olive oil from Corfu, sent across the UK.">
+  <section class="wrap page-head">
+    <h1>The oil</h1>
+    <p>Extra virgin olive oil from our family’s trees in Corfu. {showComingNext ? 'The bottle comes first, and the rest of the range follows.' : ''} UK delivery from £{postage[0].price.toFixed(2)}.</p>
+  </section>
+  <section class="wrap" aria-label="Products">
+    <ul class="cards cards-3">{range.map((item) => <Card item={item} />)}</ul>
+  </section>
+  <Faq />
+</Base>

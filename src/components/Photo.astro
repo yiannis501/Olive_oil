@@ -1,34 +1,39 @@
 ---
-// Shows /public/photos/<name>.jpg (or .webp/.png) when the file exists.
-// Until then it shows a clearly marked "photo needed" slot, so nothing
-// unfinished can go live by accident. The shot list is in PHOTOS.md.
-import { photos } from '../photos';
-import { photoFile } from '../photo-file';
+// Shows the photo for a slot in src/photos.ts. A slot with no photo shows a
+// clearly marked "photo needed" box, so nothing unfinished can go live by
+// accident.
+import { Image } from 'astro:assets';
+import { photos, photo } from '../photos';
 
 interface Props {
   name: keyof typeof photos;
   ratio?: string;
-  class?: string;
+  sizes?: string;
+  position?: string;
   eager?: boolean;
 }
 
-const { name, ratio = '3 / 2', class: cls, eager = false } = Astro.props;
-const shot = photos[name];
-const file = photoFile(name);
+const { name, ratio = '3 / 2', sizes = '(max-width: 860px) 100vw, 60vw', position, eager = false } = Astro.props;
+const { image, alt, brief } = photo(name);
+const widths = [640, 1100, 1700, 2400].filter((w) => image && w < image.width).concat(image ? Math.min(image.width, 2400) : []);
+const style = `aspect-ratio:${ratio};${position ? `object-position:${position}` : ''}`;
 ---
 
-{file ? (
-  <img
-    class:list={['photo', cls]}
-    src={`/photos/${file}`}
-    alt={shot.alt}
-    style={`aspect-ratio:${ratio}`}
+{image ? (
+  <Image
+    class="photo"
+    src={image}
+    alt={alt}
+    widths={[...new Set(widths)]}
+    sizes={sizes}
+    quality={72}
+    style={style}
     loading={eager ? 'eager' : 'lazy'}
-    decoding="async"
+    fetchpriority={eager ? 'high' : 'auto'}
   />
 ) : (
-  <div class:list={['photo', 'photo-needed', cls]} style={`aspect-ratio:${ratio}`} role="img" aria-label={`Photo to come: ${shot.alt}`}>
-    <span class="photo-needed-tag">Photo needed · {name}</span>
-    <span class="photo-needed-brief">{shot.brief}</span>
+  <div class="photo photo-needed" style={style} role="img" aria-label={`Photo to come: ${alt}`}>
+    <span class="photo-needed-tag">Photo needed: {name}</span>
+    <span>{brief}</span>
   </div>
 )}

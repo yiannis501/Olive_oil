@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Fill from '../../components/Fill.astro';
+import Faq from '../../components/Faq.astro';
+import { shop, product, buy, buyHref, postage, waitlistHref } from '../../config';
+import bottle from '../../products/bottle.webp';
+
+const options = [
+  { ...buy.one, id: 'one', post: postage[0].price },
+  { ...buy.two, id: 'two', post: postage[1].price },
+];
+---
+
+<Base title="The Bottle, 750 ml" description="Diapontia extra virgin olive oil, 750 ml. £35, sent across the UK.">
+  <div class="product">
+    <div class="product-pics">
+      <div class="product-main"><Image src={bottle} alt="A 750 ml bottle of Diapontia: dark green glass, ivory label, an olive tree above the line of the islands" widths={[250, 402]} sizes="280px" loading="eager" /></div>
+      <Photo name="olives" ratio="1 / 1" sizes="(max-width: 860px) 50vw, 30vw" />
+      <Photo name="branch" ratio="1 / 1" sizes="(max-width: 860px) 50vw, 30vw" />
+    </div>
+    <div class="product-buy">
+      <h1>The Bottle</h1>
+      <p class="script">Extra virgin olive oil from Corfu</p>
+      <p>From our family’s trees on the north-west tip of the island, some of them hundreds of years old. For bread, tomatoes, beans, fish, and most of what comes out of the oven.</p>
+
+      {product.soldOut ? (
+        <>
+          <p><strong>This batch has sold out.</strong> Leave your email and we will write when the next one lands.</p>
+          <a class="btn btn-wide" href={waitlistHref('the next batch')}>Tell me about the next batch</a>
+        </>
+      ) : (
+        <>
+          <fieldset class="options">
+            <legend>How many?</legend>
+            {options.map((o, i) => (
+              <label>
+                <input type="radio" name="quantity" value={o.id} checked={i === 0} data-href={buyHref(o)} data-label={`Order ${o.label} · £${o.price}`} />
+                <span><strong>{o.label}</strong><span class="muted">{product.size} each, plus £{o.post.toFixed(2)} delivery</span></span>
+                <span class="option-price">£{o.price}</span>
+              </label>
+            ))}
+          </fieldset>
+          <a class="btn btn-wide" id="buy" href={buyHref(buy.one)}>Order {buy.one.label} · £{buy.one.price}</a>
+          <noscript><p><a href={buyHref(buy.two)}>Order {buy.two.label} · £{buy.two.price}</a></p></noscript>
+        </>
+      )}
+      <ul class="ticks">
+        <li>{shop.christmas.open ? `Order by ${shop.christmas.lastOrder}, dispatched ${shop.christmas.dispatch}` : `Packed by hand, dispatched ${shop.normalDispatch}`}</li>
+        <li>A gift message at checkout, written by hand on a card</li>
+        <li>Broken in the post? We replace it or refund you</li>
+      </ul>
+
+      <div class="faq-list">
+        <details open>
+          <summary>About the oil</summary>
+          <p>Superior category olive oil obtained directly from olives and solely by mechanical means. Product of Greece. An independent laboratory tests every batch, and we will email you the result for yours.</p>
+          <p>Taste: <Fill>[how the family describes this year’s oil]</Fill></p>
+        </details>
+        <details>
+          <summary>Storage and nutrition</summary>
+          <p>Store in a cool, dark place, away from heat and light. Net quantity: {product.size}. Best before: <Fill>[date on this batch]</Fill></p>
+          <p>Nutrition per 100 ml: <Fill>[energy, fat, saturates, carbohydrate, sugars, protein and salt, from the label]</Fill></p>
+        </details>
+        <details>
+          <summary>Who sells it</summary>
+          <p>Imported and sold in the UK by {shop.company.legalName}, {shop.company.registeredOffice}.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+  <Faq />
+  <script>
+    const btn = document.querySelector<HTMLAnchorElement>('#buy');
+    const sync = () => {
+      const picked = document.querySelector<HTMLInputElement>('input[name=quantity]:checked');
+      if (!btn || !picked) return;
+      btn.href = picked.dataset.href!;
+      btn.textContent = picked.dataset.label!;
+    };
+    document.querySelectorAll('input[name=quantity]').forEach((i) => i.addEventListener('change', sync));
+    // The browser can restore the last choice after Back.
+    addEventListener('pageshow', sync);
+  </script>
+</Base>

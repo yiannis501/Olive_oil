@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Fill from '../components/Fill.astro';
+import { product } from '../config';
+---
+
+<Base title="Our story" description="My family’s olive trees on the north-west tip of Corfu, and the islands that gave the oil its name.">
+  <section class="wrap page-head">
+    <h1>My family’s olive trees</h1>
+    <p>This is my mother, <Fill>[Mum’s name]</Fill>, in the grove she looks after.</p>
+  </section>
+  <div class="wide"><Photo name="mum-in-the-grove" ratio="21 / 9" sizes="100vw" eager /></div>
+
+  <section class="wrap section split flip" aria-labelledby="ch1">
+    <Photo name="old-trunk" ratio="4 / 5" />
+    <div class="prose">
+      <h2 id="ch1">Trees older than anyone can remember</h2>
+      <p>Our olive trees grow above the sea near <Fill>[village]</Fill>, on the north-west tip of Corfu. Some of them have stood there for hundreds of years, and they have passed from one generation of our family to the next.</p>
+      <p>From the grove you look out across the Ionian Sea to the Diapontian islands: Othonoi, Ereikoussa and Mathraki. That view gave the oil its name.</p>
+    </div>
+  </section>
+
+  <figure class="wide">
+    <Photo name="grove-and-islands" ratio="21 / 9" sizes="100vw" />
+    <figcaption class="wrap muted small">The grove, and the Diapontian islands on the horizon.</figcaption>
+  </figure>
+
+  <section class="wrap section split" aria-labelledby="ch2">
+    <Photo name="mum-hands" ratio="4 / 5" />
+    <div class="prose">
+      <h2 id="ch2">She knows every tree</h2>
+      <p><Fill>[Two or three true sentences about Mum: when she started working in the grove, who taught her, what she does there through the year.]</Fill></p>
+      <blockquote>
+        <p class="script"><Fill>“[Something Mum says about the trees, in her words.]”</Fill></p>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="ch3">
+    <div class="prose">
+      <h2 id="ch3">Picked by the family, pressed on the island</h2>
+      <p>Every <Fill>[harvest months]</Fill> the family lays nets under the trees and gathers the olives. They are pressed on the island, and an independent laboratory tests each batch. Only oil that passes as extra virgin goes into a Diapontia bottle.</p>
+    </div>
+    <div class="harvest">
+      <Photo name="harvest-nets" ratio="3 / 2" />
+      <Photo name="family-archive" ratio="4 / 3" />
+    </div>
+  </section>
+
+  <section class="duo" aria-labelledby="ch4">
+    <Photo name="at-the-table" ratio="1 / 1" sizes="(max-width: 860px) 100vw, 50vw" />
+    <div class="duo-copy">
+      <h2 id="ch4">Now, at yours</h2>
+      <p>This oil has always been shared at our family’s table. Now, for the first time, we have bottled {product.batch} bottles to share with you in the UK.</p>
+      <a class="btn" href="/shop/bottle/">Shop the first batch</a>
+    </div>
+  </section>
+</Base>

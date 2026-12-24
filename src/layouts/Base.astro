@@ -1,24 +1,33 @@
 ---
-import { shop, buy, product } from '../config';
+import '@fontsource/cinzel/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/hanken-grotesk/latin-400.css';
+import '@fontsource/hanken-grotesk/latin-600.css';
 import '../styles.css';
+import { shop, ticker, product, showComingNext } from '../config';
+import Scene from '../components/Scene.astro';
 
 interface Props {
   title?: string;
   description?: string;
-  /** Header sits over the opening photo (home page only). */
+  /** The header sits over the opening photo (home page only). */
   overlay?: boolean;
-  /** The opening photo is present, so the header text turns light. */
-  light?: boolean;
 }
 
 const {
   title,
   description = 'Extra virgin olive oil from my family’s olive trees on the north-west coast of Corfu, sent across the UK.',
   overlay = false,
-  light = false,
 } = Astro.props;
 const fullTitle = title ? `${title} | ${shop.name}` : `${shop.name} | ${shop.tagline}`;
 const path = Astro.url.pathname;
+const links = [
+  { href: '/shop/', text: 'Shop' },
+  ...(showComingNext ? [{ href: '/club/', text: 'The Grove Club' }] : []),
+  { href: '/story/', text: 'Our story' },
+  { href: '/delivery/', text: 'Delivery' },
+];
 ---
 
 <!doctype html>
@@ -31,26 +40,36 @@ const path = Astro.url.pathname;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#faf8f3" />
+    <meta name="theme-color" content="#1e2b1b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Hanken+Grotesk:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet" />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    {shop.christmas.open && (
-      <p class="notice">Christmas orders: order by {shop.christmas.lastOrder}, dispatched {shop.christmas.dispatch}.</p>
-    )}
-    <div style={overlay ? 'position:relative' : undefined}>
-      <header class:list={['site-header', { 'page-header': !overlay }]} style={light ? 'color:var(--ground)' : undefined}>
+    <div class="ticker">
+      <div class="ticker-track">
+        {[0, 1, 2, 3].map((n) => (
+          <ul aria-hidden={n > 0 ? 'true' : undefined}>
+            {ticker.map((t) => <li><a href={t.href} tabindex={n > 0 ? -1 : undefined}>{t.text}</a></li>)}
+          </ul>
+        ))}
+      </div>
+      <button class="ticker-stop" type="button" aria-pressed="false" aria-label="Pause the moving text"></button>
+    </div>
+    <div class:list={['shell', { overlay }]}>
+      <header class="site-header">
         <div class="wrap">
-          <a href="/" class="wordmark">{shop.name}</a>
-          <nav aria-label="Main">
-            <a href="/#story" class="hide-sm">Our story</a>
-            <a href="/delivery/" class="hide-sm" aria-current={path === '/delivery/' ? 'page' : undefined}>Delivery</a>
-            <a class="btn btn-small" href={buy.one.url}>Order · £{product.price}</a>
+          <nav class="nav-links" aria-label="Main">
+            {links.map((l) => <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.text}</a>)}
           </nav>
+          <details class="nav-menu">
+            <summary>Menu</summary>
+            <nav aria-label="Menu">
+              {links.map((l) => <a href={l.href}>{l.text}</a>)}
+            </nav>
+          </details>
+          <a href="/" class="wordmark">{shop.name}</a>
+          <a class="btn btn-small" href="/shop/bottle/">{product.soldOut ? 'Sold out' : <>Order <span class="hide-sm">a bottle</span></>}</a>
         </div>
       </header>
       <main id="main">
@@ -59,14 +78,23 @@ const path = Astro.url.pathname;
     </div>
 
     <footer class="site-footer">
+      <div class="footer-scene"><Scene uid="footer" label="" /></div>
       <div class="wrap">
         <div class="footer-grid">
-          <span class="wordmark">{shop.name}</span>
-          <nav aria-label="Shop information">
+          <div>
+            <span class="wordmark">{shop.name}</span>
+            <p class="script">From our family grove in Corfu</p>
+          </div>
+          <nav aria-label="Shop">
+            {links.slice(0, -1).map((l) => <a href={l.href}>{l.text}</a>)}
+          </nav>
+          <nav aria-label="Help">
             <a href="/delivery/">Delivery</a>
             <a href="/returns/">Returns</a>
             <a href="/terms/">Terms</a>
             <a href="/privacy/">Privacy</a>
+          </nav>
+          <nav aria-label="Contact">
             <a href={`mailto:${shop.email}`}>{shop.email}</a>
             <a href={shop.instagram}>Instagram</a>
           </nav>
@@ -77,5 +105,12 @@ const path = Astro.url.pathname;
         </p>
       </div>
     </footer>
+    <script>
+      const stop = document.querySelector<HTMLButtonElement>('.ticker-stop');
+      stop?.addEventListener('click', () => {
+        const paused = stop.getAttribute('aria-pressed') !== 'true';
+        stop.setAttribute('aria-pressed', String(paused));
+      });
+    </script>
   </body>
 </html>
