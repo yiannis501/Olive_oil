@@ -1,121 +1,103 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Fill from '../components/Fill.astro';
-import Scene from '../components/Scene.astro';
-import { photoFile } from '../photo-file';
-import { shop, product, buy, postage } from '../config';
-
-const heroPhoto = Boolean(photoFile('mum-in-the-grove'));
-const xmas = shop.christmas.open;
+import Card from '../components/Card.astro';
+import Faq from '../components/Faq.astro';
+import { photo } from '../photos';
+import { range } from '../products';
+import { product, postage, showComingNext } from '../config';
+import bottle from '../products/bottle.webp';
+import club from '../products/club.webp';
 ---
 
-<Base overlay light={heroPhoto}>
-  <section class:list={['opening', { 'has-photo': heroPhoto }]} aria-labelledby="opening-title">
-    <div class="opening-photo"><Photo name="mum-in-the-grove" ratio="auto" eager /></div>
-    <div class="wrap opening-copy">
-      <h1 id="opening-title">My family’s olive trees in Corfu</h1>
-      <p>This is my mother, <Fill>[Mum’s name]</Fill>, in the grove she looks after.</p>
-    </div>
-  </section>
-
-  <section id="story" class="wrap chapter" aria-labelledby="ch1">
-    <div class="split">
-      <div class="prose">
-        <h2 id="ch1">Trees older than anyone can remember</h2>
-        <p>Our olive trees grow above the sea near <Fill>[village]</Fill>, on the north-west tip of Corfu. Some of them have stood there for hundreds of years, and they have passed from one generation of our family to the next.</p>
-        <p>From the grove you look out across the Ionian Sea to the Diapontian islands: Othonoi, Ereikoussa and Mathraki. That view gave the oil its name.</p>
+<Base overlay>
+  <section class="hero" aria-labelledby="hero-title">
+    <Photo name="coast" ratio="auto" sizes="100vw" position="30% 60%" eager />
+    <div class="wrap hero-copy">
+      <h1 id="hero-title"><span>Old trees.</span> <span>Corfu sea air.</span> <span>One family’s oil.</span></h1>
+      <p>Extra virgin olive oil from the north-west tip of Corfu. {product.batch} bottles for our first UK batch.</p>
+      <div class="actions">
+        <a class="btn btn-light" href="/shop/bottle/">Shop the first batch</a>
+        <a class="btn btn-line" href="/story/">Meet the family</a>
       </div>
-      <Photo name="old-trunk" ratio="4 / 5" />
     </div>
-    <figure class="full-bleed" style="margin-left:0;margin-right:0">
-      <Photo name="grove-and-islands" ratio="21 / 9" />
-      <figcaption class="caption">The grove, and the Diapontian islands on the horizon.</figcaption>
-    </figure>
   </section>
 
-  <section class="wrap chapter" aria-labelledby="ch2">
-    <div class="split flip">
-      <div class="prose">
-        <h2 id="ch2">She knows every tree</h2>
-        <p><Fill>[Two or three true sentences about Mum: when she started working in the grove, who taught her, what she does there through the year.]</Fill></p>
-        <blockquote class="quote">
-          <p><Fill>“[Something Mum says about the trees, in her words.]”</Fill></p>
-          <footer><Fill>[Mum’s name]</Fill>, in the grove</footer>
-        </blockquote>
+  <section class="feature" aria-labelledby="feature-title">
+    <div class="feature-pic">
+      <Image src={bottle} alt="A 750 ml bottle of Diapontia extra virgin olive oil" widths={[250, 402]} sizes="250px" />
+    </div>
+    <div class="feature-copy">
+      <h2 id="feature-title">The first hundred</h2>
+      <p class="script">Always shared at our table, now at yours</p>
+      <p>For the first time, we have bottled a small batch of the family’s oil for the UK: {product.batch} bottles, packed and posted by hand.</p>
+      <p class="price">£{product.price} <span>{product.size}</span></p>
+      <a class="btn" href="/shop/bottle/">{product.soldOut ? 'See the bottle' : 'Order a bottle'}</a>
+      <p class="muted small">UK delivery from £{postage[0].price.toFixed(2)}, Royal Mail Tracked 48</p>
+    </div>
+  </section>
+
+  {showComingNext && (
+    <section class="wrap section" aria-labelledby="range-title">
+      <div class="section-head">
+        <h2 id="range-title">Buy the bottle once, then keep it full</h2>
+        <a href="/shop/">See the whole range</a>
       </div>
-      <Photo name="mum-hands" ratio="4 / 5" />
+      <ul class="cards cards-3 cards-row">{range.slice(0, 3).map((item) => <Card item={item} />)}</ul>
+    </section>
+  )}
+
+  <section class="duo" aria-labelledby="made-title">
+    <Photo name="press" ratio="1 / 1" sizes="(max-width: 860px) 100vw, 50vw" />
+    <div class="duo-copy">
+      <h2 id="made-title">Pressed on the island</h2>
+      <p>Each harvest the family lays nets under the trees and gathers the olives. They are pressed here on Corfu, by mechanical means only: no heat treatment, no chemicals, nothing added.</p>
+      <p>An independent laboratory then tests the batch. Only oil that passes as extra virgin goes into a Diapontia bottle, and we will send you the result if you ask.</p>
+      <a class="btn" href="/shop/bottle/">Shop the oil</a>
     </div>
   </section>
 
-  <section class="wrap chapter" aria-labelledby="ch3">
+  <section class="family" aria-labelledby="family-title">
+    <div class="family-back"><Photo name="cape" ratio="auto" sizes="100vw" position="50% 42%" /></div>
+    <div class="family-card">
+      <h2 id="family-title">The islands across the water</h2>
+      <p>Our trees grow near <Fill>[village]</Fill>, at the corner of Corfu where the land runs out. Some have stood there for hundreds of years. From the grove you look across to Othonoi, Ereikoussa and Mathraki: the Diapontian islands, which gave the oil its name.</p>
+      <a class="btn" href="/story/">Read our story</a>
+    </div>
+  </section>
+
+  <section class="wrap section split" aria-labelledby="mum-title">
+    <Photo name="mum-in-the-grove" ratio="4 / 3" />
     <div class="prose">
-      <h2 id="ch3">Picked by the family, pressed on the island</h2>
-      <p>Every <Fill>[harvest months]</Fill> the family lays nets under the trees and gathers the olives. They are pressed on the island, and an independent laboratory tests each batch. Only oil that passes as extra virgin goes into a Diapontia bottle.</p>
-    </div>
-    <div class="harvest">
-      <Photo name="harvest-nets" ratio="3 / 2" />
-      <div class="harvest-side">
-        <Photo name="family-archive" ratio="4 / 3" />
-      </div>
+      <h2 id="mum-title">She knows every tree</h2>
+      <p class="script">My mother, <Fill>[Mum’s name]</Fill>, looks after the grove</p>
+      <p><Fill>[Two or three true sentences about Mum: when she started working in the grove, who taught her, what she does there through the year.]</Fill></p>
+      <a class="text-link" href="/story/">Meet the family</a>
     </div>
   </section>
 
-  <section class="wrap chapter" aria-labelledby="ch4">
-    <div class="split">
-      <div class="prose">
-        <h2 id="ch4">Now, at yours</h2>
-        <p>This oil has always been shared at our family’s table. This winter, for the first time, we have bottled a small batch of 100 bottles to share with you in the UK.</p>
-        <div class="scene-line"><Scene uid="home" /></div>
-      </div>
-      <Photo name="at-the-table" ratio="4 / 5" />
-    </div>
-  </section>
-
-  <section id="order" class="wrap shop" aria-labelledby="shop-title">
-    <div class="shop-inner">
-      <div class="shop-bottle">
-        <img src="/brand/bottle.webp" width="402" height="1842" alt="A 750 ml bottle of Diapontia" />
-      </div>
-      <div>
-        <h2 id="shop-title">Diapontia extra virgin olive oil</h2>
-        <p class="price">£{product.price} <span class="small muted" style="font-family:var(--text)">{product.size}</span></p>
-        <p class="muted">
-          {xmas ? `Order by ${shop.christmas.lastOrder} and we dispatch ${shop.christmas.dispatch}.` : `Dispatched ${shop.normalDispatch}.`}
-          {' '}Add a gift message at checkout and we write it by hand on a card in the box.
-        </p>
-        <div class="shop-actions">
-          <a class="btn" href={buy.one.url}>Order a bottle · £{buy.one.price}</a>
-          <a href={buy.two.url}>Or two as a gift, £{buy.two.price}</a>
+  {showComingNext && (
+    <section class="club" aria-labelledby="club-title">
+      <div class="wrap club-grid">
+        <div>
+          <h2 id="club-title">The Grove Club</h2>
+          <p class="script">Coming next</p>
+          <p>A full bottle comes first. After that, a refill pouch arrives as often as you need one, and fills the bottle exactly once. Less glass, and nothing to run out of.</p>
+          <a class="btn btn-light" href="/club/">See how it works</a>
         </div>
-        <ul class="facts">
-          <li>Extra virgin, lab tested every batch</li>
-          <li>UK delivery from £{postage[0].price.toFixed(2)}, Royal Mail Tracked 48</li>
-          <li>First batch of 100 bottles</li>
-        </ul>
+        <Image src={club} alt="A Diapontia bottle standing beside a refill pouch" widths={[400, 800]} sizes="(max-width: 860px) 80vw, 480px" />
       </div>
-    </div>
+    </section>
+  )}
+
+  <section class="wrap values" aria-label="What you can count on">
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V26M24 32c-6 0-9-3-9-8M24 28c6 0 8-3 8-7" /><path d="M24 26c-9 0-15-4-15-10S15 5 24 5s15 5 15 11-6 10-15 10Z" /></svg><h3>One family’s trees</h3><p>From our own grove in Corfu.</p></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 5h12M20 5v14L9 38c-1.5 3 0 5 3 5h24c3 0 4.5-2 3-5L28 19V5M14 30h20" /></svg><h3>Tested every batch</h3><p>By an independent laboratory.</p></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 15 24 6l18 9v19L24 43 6 34ZM6 15l18 9 18-9M24 24v19" /></svg><h3>Packed by hand</h3><p>In a shipper made for glass.</p></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12h25v23H4ZM29 20h8l7 8v7H29" /><circle cx="13" cy="36" r="4" /><circle cx="36" cy="36" r="4" /></svg><h3>Tracked to your door</h3><p>Royal Mail Tracked 48, UK only.</p></div>
   </section>
 
-  <section class="wrap faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">Questions</h2>
-    <div class="faq-list">
-      <details>
-        <summary>When will my order arrive?</summary>
-        <p>{xmas ? `Christmas orders placed by ${shop.christmas.lastOrder} are dispatched ${shop.christmas.dispatch}. ` : ''}Otherwise we dispatch {shop.normalDispatch}. Royal Mail Tracked 48 usually delivers two to three working days later.</p>
-      </details>
-      <details>
-        <summary>How do I know it is extra virgin?</summary>
-        <p>An independent laboratory tests every batch before it is bottled. Email us and we will send you the result for your batch.</p>
-      </details>
-      <details>
-        <summary>Can I send it straight to someone as a gift?</summary>
-        <p>Yes. Enter their address at checkout and add a gift message. We write it by hand on a card in the box.</p>
-      </details>
-      <details>
-        <summary>What if a bottle arrives broken?</summary>
-        <p>Email us a photo within 7 days and we send a replacement or refund you in full.</p>
-      </details>
-    </div>
-  </section>
+  <Faq />
 </Base>

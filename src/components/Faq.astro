@@ -1,0 +1,39 @@
+---
+import { shop, showComingNext } from '../config';
+const xmas = shop.christmas.open;
+---
+<section class="wrap faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Good questions</h2>
+  <div class="faq-list">
+    <details>
+      <summary>When will my order arrive?</summary>
+      <p>{xmas ? `Christmas orders placed by ${shop.christmas.lastOrder} are dispatched ${shop.christmas.dispatch}. ` : ''}We pack by hand and dispatch {shop.normalDispatch}. Royal Mail Tracked 48 usually delivers two to three working days later.</p>
+    </details>
+    <details>
+      <summary>How do I know it is extra virgin?</summary>
+      <p>An independent laboratory tests every batch before it is bottled. Email us and we will send you the result for your batch.</p>
+    </details>
+    <details>
+      <summary>Can I cook with it?</summary>
+      <p>Yes. Extra virgin olive oil is fine for everyday frying and roasting. Keep some back to pour over the plate at the end, where you taste it most.</p>
+    </details>
+    <details>
+      <summary>How should I store it?</summary>
+      <p>Keep it closed, in a cool, dark cupboard away from the cooker, and use it within a few months of opening.</p>
+    </details>
+    <details>
+      <summary>Can I send it straight to someone as a gift?</summary>
+      <p>Yes. Enter their address at checkout and add a gift message. We write it by hand on a card in the box.</p>
+    </details>
+    <details>
+      <summary>What if a bottle arrives broken?</summary>
+      <p>Email us a photo within 7 days and we send a replacement or refund you in full.</p>
+    </details>
+    {showComingNext && (
+      <details>
+        <summary>Is there a subscription?</summary>
+        <p>Not yet. We are planning the <a href="/club/">Grove Club</a>: a bottle first, then refill pouches. Join the list and we will write when it opens.</p>
+      </details>
+    )}
+  </div>
+</section>

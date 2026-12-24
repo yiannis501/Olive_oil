@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { shop, waitlistHref } from '../config';
+---
+
+<Base title="Orders open soon">
+  <article class="page">
+    <h1>Orders open soon</h1>
+    <p>The first bottles are on their way from Corfu. Send us an email and we will write to you the day you can order.</p>
+    <p><a class="btn" href={waitlistHref('the first batch')}>Tell me when I can order</a></p>
+    <p class="muted">Or write to {shop.email}.</p>
+  </article>
+</Base>

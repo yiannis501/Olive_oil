@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { showComingNext, waitlistHref } from '../config';
+import bottle from '../products/bottle.webp';
+import pouch from '../products/pouch.webp';
+import club from '../products/club.webp';
+
+if (!showComingNext) return Astro.redirect('/shop/');
+---
+
+<Base title="The Grove Club" description="A bottle of Diapontia first, then refill pouches as often as you need them. Coming next.">
+  <section class="club club-top" aria-labelledby="club-title">
+    <div class="wrap club-grid">
+      <div>
+        <h1 id="club-title">The Grove Club</h1>
+        <p class="script">Oil that turns up before you run out</p>
+        <p>The club is not open yet. Join the list and we will write to you once, when it is.</p>
+        <a class="btn btn-light" href={waitlistHref('the Grove Club')}>Join the list</a>
+      </div>
+      <Image src={club} alt="A Diapontia bottle standing beside a refill pouch" widths={[400, 800]} sizes="(max-width: 860px) 80vw, 480px" loading="eager" />
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="how-title">
+    <h2 id="how-title">How it will work</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-pic"><Image src={bottle} alt="" widths={[200]} sizes="90px" /></span>
+        <h3>The bottle comes first</h3>
+        <p>Your first delivery is the full 750 ml glass bottle. Keep it.</p>
+      </li>
+      <li>
+        <span class="step-pic"><Image src={pouch} alt="" widths={[400]} sizes="180px" /></span>
+        <h3>Then the refills</h3>
+        <p>A 750 ml pouch every month, two months or three. Each one fills the bottle once.</p>
+      </li>
+      <li>
+        <span class="step-pic step-words" aria-hidden="true">Skip<br />Change<br />Stop</span>
+        <h3>You stay in charge</h3>
+        <p>Skip a delivery, change how often it comes, or cancel online. We remind you before each payment.</p>
+      </li>
+    </ol>
+  </section>
+</Base>

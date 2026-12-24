@@ -1,46 +1,46 @@
-# Diapontia design system (version 3)
+# Diapontia design system (version 4)
 
-Direction from Yiannis, 24 Nov 2026: minimal and modern, built around the story of the family and their olive trees, with personal photos. The bottle is not the main thing on the page. Bottle and label design are a separate piece of work.
+Direction from Yiannis, 24 December 2026: use the design feel of Ionian Gold (ioniangold.com) with the Diapontia branding. This replaces version 3, which kept the bottle small.
 
-Checked with `gstack-design-lint` (yiannis501/gstack): 0 blocks.
+## What comes from Ionian Gold, and what does not
 
-## The one thing to remember
+Taken: the way the shop is built. A moving line at the top, a full-screen opening on the place, one feature on the bottle, product cards, how the oil is made, the refill club, the family, four promises, then questions.
 
-My mother among her olive trees. The photos carry the page; type and layout step back.
+Not taken: their words, pictures, names, colours or claims. Everything that carries the brand comes from the Diapontia label.
 
-## Direction
+## Rules
 
-- **Minimal:** one ground colour, one text colour, one accent used only on the order button. No textures, frames or ornaments. The label's tree-and-islands drawing appears once, small, as a signature.
-- **Modern:** a contemporary serif for headings, set large and tight; a clean sans for text. Generous space between chapters.
-- **Story first:** the home page is four short chapters (the grove, my mother, the harvest, at our table), each led by a photo. The shop sits after the story, and the bottle is a small picture beside the price.
-- **Honest placeholders:** photo slots show a dashed "Photo needed" box, and facts only the family knows are highlighted in yellow, so nothing unfinished can look finished.
+- **The place opens the page, the bottle follows.** The coast fills the first screen. The bottle is the first thing below it.
+- **Edge-to-edge halves.** Photo or product on one side, words on the other, with no gap, frame or rounded corner.
+- **One order.** Only the 750 ml bottle has a price. Planned products carry a "Coming next" tag and no price. `showComingNext` in `src/config.ts` hides them all.
+- **Nothing pretends to be finished.** Family photos show a dashed box until they exist, and facts only the family knows are yellow. Stock photos show only the coast, the fruit and a press.
+- **No claims without proof.** Do not print acidity, polyphenol or health claims until the laboratory result and the wording rules allow them.
 
-## Colour
+## Colour, from the label
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `--ground` | `#FAF8F3` | page |
-| `--ink` | `#1B1A16` | text |
-| `--muted` | `#6B675E` | secondary text |
-| `--rule` | `#E2DDD1` | hairlines |
-| `--olive` | `#4A5530` | order buttons only |
+| `--ivory` | `#F7F2E7` | page, and text on green |
+| `--greige` | `#E6DDCB` | product and text panels |
+| `--green` | `#1E2B1B` | bottle green: buttons, top line, club, footer |
+| `--ink` | `#16140F` | text |
+| `--muted` | `#635D50` | secondary text |
 
-## Type
+The sea in the photos is the only bright colour.
 
-| Role | Face | Why |
-| --- | --- | --- |
-| Headings | Instrument Serif 400 | Modern, narrow and calm; it reads like a book title and leaves room for photos. |
-| Text and UI | Hanken Grotesk 400 / 600 | A clean, warm sans that keeps prices, buttons and long paragraphs easy to read. |
+## Type, from the label
 
-Both are Google Fonts. The DIAPONTIA wordmark stays in Cinzel 500, tracked 0.16em, as on the bottle label, so the site and bottle read as one brand. The label keeps its own text faces (Cormorant Garamond, Source Sans 3).
+| Role | Face |
+| --- | --- |
+| Wordmark, headings, prices | Cinzel 500, capitals |
+| One line under a heading | Cormorant Garamond 500 italic |
+| Text, buttons, forms | Hanken Grotesk 400 and 600 |
+
+The fonts are served from this site, so no visitor data goes to Google.
 
 ## Layout
 
-- Opening: full-screen photo of Mum, headline in the lower left.
-- Chapters: photo and text side by side, alternating sides, aligned to the bottom edge. One full-width panorama of the grove and islands.
-- Shop: one row, the small bottle at the left, price and two actions at the right.
-- Mobile: everything stacks in reading order.
-
-## Lint notes
-
-`button-label-wraps` and `overflow-x-unclipped` asks are false positives: `.btn` sets `white-space: nowrap`, and `styles.css` clips overflow on html and body.
+- Halves and cards become one column under 760 px. Home page cards become a row that swipes.
+- The navigation becomes a menu under 1000 px.
+- The label's tree and islands stand on the footer of every page.
+- The top line pauses on hover, on focus and with its button, and does not move when the visitor asks for less motion.

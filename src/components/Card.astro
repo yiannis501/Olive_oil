@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { waitlistHref } from '../config';
+import type { Item } from '../products';
+interface Props { item: Item }
+const { item } = Astro.props;
+const href = item.href ?? waitlistHref(item.name);
+---
+<li class="card">
+  <a href={href}>
+    <span class="card-pic">
+      {!item.price && <span class="tag">Coming next</span>}
+      <Image src={item.image} alt={item.alt} widths={[300, 600]} sizes="300px" />
+    </span>
+    <span class="card-row"><span class="card-name">{item.name}</span>{item.price && <span class="card-price">£{item.price}</span>}</span>
+    <span class="muted">{item.size}</span>
+    <span class="card-text">{item.text}</span>
+    <span class="card-go">{item.price ? 'Shop the bottle' : item.href ? 'See how it works' : 'Tell me when it is ready'}</span>
+  </a>
+</li>
